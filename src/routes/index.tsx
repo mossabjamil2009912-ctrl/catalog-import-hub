@@ -11,6 +11,7 @@ import { OfflineDownload } from "@/components/OfflineDownload";
 import { CatalogViewer } from "@/components/CatalogViewer";
 import { getCatalog, listCatalogs, searchCatalogs } from "@/lib/catalog.functions";
 import { filterByLang } from "@/lib/lang-filter";
+import { CATALOG_BRANDS as BRANDS, matchesCatalogBrand } from "@/lib/catalog-brands";
 import { getRecent, prefetchCatalog } from "@/lib/pdf-cache";
 const logo = { url: "/actes-logo.png" };
 // Version corrected covers so saved catalog lists and browser caches cannot reuse old images.
@@ -108,14 +109,6 @@ function Index() {
     } catch {}
   };
   const isManual = (c: { title: string; keywords: string }) => /دليل|manual/i.test(`${c.title} ${c.keywords}`);
-  const BRANDS = [
-    { name: "Suntech", terms: ["suntech", "سانتك"] },
-    { name: "Li Power", terms: ["li power", "لي باور", "bz4024"] },
-    { name: "Deye", terms: ["deye", "داي"] },
-    { name: "Solis", terms: ["solis", "سوليس"] },
-    { name: "Pylontech", terms: ["pylontech", "بايلونتك", "powercube"] },
-    { name: "HiTHIUM", terms: ["hithium", "هايثيوم", "heroee"] },
-  ];
   const { data } = useSuspenseQuery(catalogsQuery);
   const search = useServerFn(searchCatalogs);
   const [q, setQ] = useState("");
@@ -157,10 +150,7 @@ function Index() {
       const sid = data.categories.find((x) => x.name === "أنظمة تخزين طاقة")?.id;
       list = list.filter((c) => c.category_id === sid && !isManual(c));
     } else if (brand) {
-      list = list.filter((c) => {
-        const hay = `${c.title} ${c.keywords}`.toLowerCase();
-        return brand.terms.some((t) => hay.includes(t));
-      });
+      list = list.filter((c) => matchesCatalogBrand(c, brand));
     }
     if (!q.trim()) return pairUp(list);
     const words = norm(q).split(/\s+/).filter(Boolean);
