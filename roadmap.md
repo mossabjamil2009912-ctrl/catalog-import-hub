@@ -6,3 +6,4 @@
 - [x] Replace the two incorrect Suntech panel covers and verify catalog opening
 - [x] Add a small language toggle button next to the settings gear (Arabic only / English only)
 - [x] Correct Li Power and HiTHIUM tab matching and verify all catalogs appear
+- [x] Restrict operation manuals to User Manual and verify all other tabs exclude them

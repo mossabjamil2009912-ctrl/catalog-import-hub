@@ -11,6 +11,7 @@ import { OfflineDownload } from "@/components/OfflineDownload";
 import { CatalogViewer } from "@/components/CatalogViewer";
 import { getCatalog, listCatalogs, searchCatalogs } from "@/lib/catalog.functions";
 import { filterByLang } from "@/lib/lang-filter";
+import { filterManualVisibility } from "@/lib/catalog-manuals";
 import { CATALOG_BRANDS as BRANDS, matchesCatalogBrand } from "@/lib/catalog-brands";
 import { getRecent, prefetchCatalog } from "@/lib/pdf-cache";
 const logo = { url: "/actes-logo.png" };
@@ -108,7 +109,6 @@ function Index() {
       else localStorage.removeItem(LANG_KEY);
     } catch {}
   };
-  const isManual = (c: { title: string; keywords: string }) => /دليل|manual/i.test(`${c.title} ${c.keywords}`);
   const { data } = useSuspenseQuery(catalogsQuery);
   const search = useServerFn(searchCatalogs);
   const [q, setQ] = useState("");
@@ -142,13 +142,11 @@ function Index() {
 
   const allIds = useMemo(() => data.catalogs.map((c) => c.id), [data.catalogs]);
   const results = useMemo(() => {
-    let list = filterByLang(data.catalogs, lang);
+    let list = filterManualVisibility(filterByLang(data.catalogs, lang), cat === MANUAL);
     const brand = BRANDS.find((b) => b.name === cat);
-    if (cat === MANUAL) {
-      list = list.filter(isManual);
-    } else if (cat === STORAGE) {
+    if (cat === STORAGE) {
       const sid = data.categories.find((x) => x.name === "أنظمة تخزين طاقة")?.id;
-      list = list.filter((c) => c.category_id === sid && !isManual(c));
+      list = list.filter((c) => c.category_id === sid);
     } else if (brand) {
       list = list.filter((c) => matchesCatalogBrand(c, brand));
     }
