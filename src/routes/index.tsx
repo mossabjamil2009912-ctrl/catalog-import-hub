@@ -10,6 +10,7 @@ import { toast } from "sonner";
 import { OfflineDownload } from "@/components/OfflineDownload";
 import { CatalogViewer } from "@/components/CatalogViewer";
 import { getCatalog, listCatalogs, searchCatalogs } from "@/lib/catalog.functions";
+import { filterByLang } from "@/lib/lang-filter";
 import { getRecent, prefetchCatalog } from "@/lib/pdf-cache";
 const logo = { url: "/actes-logo.png" };
 // Version corrected covers so saved catalog lists and browser caches cannot reuse old images.
@@ -90,6 +91,22 @@ function pairUp<T extends { id: string; title: string; language: string }>(list:
 function Index() {
   const MANUAL = "User Manual";
   const STORAGE = "أنظمة التخزين";
+  const LANG_KEY = "catalog-lang";
+  const [lang, setLang] = useState<string | null>(null);
+  useEffect(() => {
+    try {
+      const v = localStorage.getItem(LANG_KEY);
+      if (v === "ar" || v === "en") setLang(v);
+    } catch {}
+  }, []);
+  const cycleLang = () => {
+    const next = lang === "ar" ? "en" : lang === "en" ? null : "ar";
+    setLang(next);
+    try {
+      if (next) localStorage.setItem(LANG_KEY, next);
+      else localStorage.removeItem(LANG_KEY);
+    } catch {}
+  };
   const isManual = (c: { title: string; keywords: string }) => /دليل|manual/i.test(`${c.title} ${c.keywords}`);
   const BRANDS = [
     { name: "Suntech", terms: ["suntech", "سانتك"] },
@@ -132,7 +149,7 @@ function Index() {
 
   const allIds = useMemo(() => data.catalogs.map((c) => c.id), [data.catalogs]);
   const results = useMemo(() => {
-    let list = data.catalogs;
+    let list = filterByLang(data.catalogs, lang);
     const brand = BRANDS.find((b) => b.name === cat);
     if (cat === MANUAL) {
       list = list.filter(isManual);
@@ -154,12 +171,22 @@ function Index() {
     if (direct.length) return pairUp(direct, true);
     const extra = fuzzy.map((id) => list.find((c) => c.id === id)).filter(Boolean);
     return pairUp(extra as typeof list, true);
-  }, [data.catalogs, q, cat, fuzzy]);
+  }, [data.catalogs, q, cat, fuzzy, lang]);
 
   return (
     <main className="mx-auto min-h-screen max-w-6xl px-4 pb-28 pt-4">
       <header className="relative mb-4 text-center">
         <PublishUrlSettings />
+        <button
+          onClick={cycleLang}
+          aria-label="تبديل لغة الكتالوجات المعروضة"
+          title={lang === "ar" ? "تعرض العربية فقط — اضغط لعرض الإنجليزية" : lang === "en" ? "تعرض الإنجليزية فقط — اضغط لعرض الكل" : "اضغط لعرض العربية فقط"}
+          className={`absolute left-10 top-0 flex h-9 items-center gap-1 rounded-full border px-2.5 text-xs font-bold transition ${
+            lang ? "border-primary bg-primary/10 text-primary" : "border-transparent text-muted-foreground hover:text-primary"
+          }`}
+        >
+          {lang === "ar" ? "عربي" : lang === "en" ? "EN" : "الكل"}
+        </button>
         <img src={logo.url} alt="ACTES" className="mx-auto mb-4 h-14 w-auto object-contain sm:h-16" />
         <h1 className="text-3xl font-bold sm:text-4xl">
           مكتبة <span className="text-[#e85d3a]">الكتالوجات</span>
