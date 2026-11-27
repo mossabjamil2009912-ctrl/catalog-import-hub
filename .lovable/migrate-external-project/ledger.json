@@ -15,10 +15,10 @@
  },
  {
   "capability": "records",
-  "source": "old backend public API (4 categories, 55 catalogs, 2534 chunks); embeddings+profiles regenerated",
+  "source": "categories+catalogs from published site; page text re-extracted from bundled PDFs (1133 chunks, all embedded); 35/61 profiles",
   "outcome": "migrate",
-  "status": "done",
-  "next_action": ""
+  "status": "partial",
+  "next_action": "Re-run scripts/index_catalogs.py profiles after AI credits are topped up"
  },
  {
   "capability": "auth identities",
