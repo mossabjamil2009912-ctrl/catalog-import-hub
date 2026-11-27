@@ -12,6 +12,13 @@ import { CatalogViewer } from "@/components/CatalogViewer";
 import { getCatalog, listCatalogs, searchCatalogs } from "@/lib/catalog.functions";
 import { getRecent, prefetchCatalog } from "@/lib/pdf-cache";
 const logo = { url: "/actes-logo.png" };
+// Version corrected covers so saved catalog lists and browser caches cannot reuse old images.
+const correctedCoverIds = new Set([
+  "ac6af250-c20a-4f85-9227-1d3aa452a4d7",
+  "eb69fa0e-d262-4d51-999e-f95225598498",
+]);
+const coverSource = (c: { id: string; cover_url: string | null }) =>
+  correctedCoverIds.has(c.id) ? `/catalogs/${c.id}.jpg?v=3` : c.cover_url;
 
 export const catalogsQuery = queryOptions({
   queryKey: ["catalogs"],
@@ -114,7 +121,8 @@ function Index() {
     return () => clearTimeout(t);
   }, [data]);
   const recent = recentIds.map((id) => data.catalogs.find((c) => c.id === id)).filter((c): c is (typeof data.catalogs)[number] => !!c);
-  const openCover = data.catalogs.find((c) => c.id === openId)?.cover_url ?? null;
+  const openCatalog = data.catalogs.find((c) => c.id === openId);
+  const openCover = openCatalog ? coverSource(openCatalog) : null;
 
   useEffect(() => {
     if (!q.trim()) { setFuzzy([]); return; }
@@ -196,7 +204,7 @@ function Index() {
               <button type="button" onPointerEnter={() => prefetch(c.id)} onPointerDown={() => prefetch(c.id)} onClick={() => setOpenId(c.id)} className="block w-full text-right">
                 <div className="relative aspect-[3/4] bg-muted">
                   {c.cover_url ? (
-                    <img src={`/catalogs/${c.id}.jpg`} onError={(e) => { if (c.cover_url) e.currentTarget.src = c.cover_url; }} alt={c.title} loading="lazy" className="h-full w-full object-cover" />
+                    <img src={correctedCoverIds.has(c.id) ? coverSource(c) ?? "" : `/catalogs/${c.id}.jpg`} onError={(e) => { if (c.cover_url && e.currentTarget.getAttribute("src") !== c.cover_url) e.currentTarget.src = c.cover_url; }} alt={c.title} loading="lazy" className="h-full w-full object-contain" />
                   ) : (
                     <div className="flex h-full items-center justify-center">
                       <FileText className="h-12 w-12 text-muted-foreground" />

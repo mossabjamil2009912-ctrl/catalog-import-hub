@@ -32,3 +32,4 @@ use the editor.
 - Imported from GitHub repo catalog-whisperer-starlight-shelf; bundled catalog PDFs/covers live in public/catalogs and DB rows point at them with "/catalogs/..." paths; why: works offline and keeps the original files.
 - Assistant retrieval is hybrid: AI question-understanding + pgvector embeddings (catalog_chunks.embedding, catalog_profiles) + trigram search + model-number match, fused with RRF (src/lib/rank.ts); why: users ask in any dialect/language and by function or specs. Re-run `scripts/index_catalogs.py chunks|profiles` to fill missing vectors/profiles.
 - Serve Android Digital Asset Links as static JSON at public/.well-known/assetlinks.json; why: TWA verification needs a same-origin public file.
+- Version corrected bundled cover URLs in the catalog presentation and use the same URL in the viewer; why: previously saved lists and browser caches must not display superseded covers.
