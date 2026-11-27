@@ -82,6 +82,8 @@ function pairUp<T extends { id: string; title: string; language: string }>(list:
 
 function Index() {
   const MANUAL = "User Manual";
+  const STORAGE = "أنظمة التخزين";
+  const isManual = (c: { title: string; keywords: string }) => /دليل|manual/i.test(`${c.title} ${c.keywords}`);
   const BRANDS = [
     { name: "Suntech", terms: ["suntech", "سانتك"] },
     { name: "Li Power", terms: ["li power", "لي باور", "bz4024"] },
@@ -125,8 +127,10 @@ function Index() {
     let list = data.catalogs;
     const brand = BRANDS.find((b) => b.name === cat);
     if (cat === MANUAL) {
-      const mid = data.categories.find((x) => x.name === MANUAL)?.id;
-      list = list.filter((c) => c.category_id === mid);
+      list = list.filter(isManual);
+    } else if (cat === STORAGE) {
+      const sid = data.categories.find((x) => x.name === "أنظمة تخزين طاقة")?.id;
+      list = list.filter((c) => c.category_id === sid && !isManual(c));
     } else if (brand) {
       list = list.filter((c) => {
         const hay = `${c.title} ${c.keywords}`.toLowerCase();
@@ -173,6 +177,7 @@ function Index() {
             {b.name}
           </Chip>
         ))}
+        <Chip active={cat === STORAGE} onClick={() => setCat(STORAGE)}>{STORAGE}</Chip>
         <Chip active={cat === MANUAL} onClick={() => setCat(MANUAL)}>{MANUAL}</Chip>
       </div>
 
