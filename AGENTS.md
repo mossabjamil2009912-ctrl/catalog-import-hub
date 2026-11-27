@@ -34,4 +34,5 @@ use the editor.
 - Serve Android Digital Asset Links as static JSON at public/.well-known/assetlinks.json; why: TWA verification needs a same-origin public file.
 - Version corrected bundled cover URLs in the catalog presentation and use the same URL in the viewer; why: previously saved lists and browser caches must not display superseded covers.
 - Keep brand aliases and matching in src/lib/catalog-brands.ts; why: the UI and regression tests must use identical multilingual matching rules.
+- The language button is a strict two-state toggle (Arabic <-> English) with Arabic as the default; why: the user asked for only the two languages, never a combined "all" view.
 - Apply manual visibility through src/lib/catalog-manuals.ts before tab and search filters; why: one shared predicate keeps manual exclusivity consistent and testable.

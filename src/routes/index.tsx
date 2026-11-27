@@ -94,7 +94,7 @@ function Index() {
   const MANUAL = "User Manual";
   const STORAGE = "أنظمة التخزين";
   const LANG_KEY = "catalog-lang";
-  const [lang, setLang] = useState<string | null>(null);
+  const [lang, setLang] = useState<"ar" | "en">("ar");
   useEffect(() => {
     try {
       const v = localStorage.getItem(LANG_KEY);
@@ -102,11 +102,10 @@ function Index() {
     } catch {}
   }, []);
   const cycleLang = () => {
-    const next = lang === "ar" ? "en" : lang === "en" ? null : "ar";
+    const next: "ar" | "en" = lang === "ar" ? "en" : "ar";
     setLang(next);
     try {
-      if (next) localStorage.setItem(LANG_KEY, next);
-      else localStorage.removeItem(LANG_KEY);
+      localStorage.setItem(LANG_KEY, next);
     } catch {}
   };
   const { data } = useSuspenseQuery(catalogsQuery);
@@ -167,13 +166,11 @@ function Index() {
         <PublishUrlSettings />
         <button
           onClick={cycleLang}
-          aria-label="تبديل لغة الكتالوجات المعروضة"
-          title={lang === "ar" ? "تعرض العربية فقط — اضغط لعرض الإنجليزية" : lang === "en" ? "تعرض الإنجليزية فقط — اضغط لعرض الكل" : "اضغط لعرض العربية فقط"}
-          className={`absolute left-10 top-0 flex h-9 items-center gap-1 rounded-full border px-2.5 text-xs font-bold transition ${
-            lang ? "border-primary bg-primary/10 text-primary" : "border-transparent text-muted-foreground hover:text-primary"
-          }`}
+          aria-label="تبديل لغة الكتالوجات المعروضة بين العربية والإنجليزية"
+          title={lang === "ar" ? "تعرض العربية فقط — اضغط لعرض الإنجليزية" : "تعرض الإنجليزية فقط — اضغط لعرض العربية"}
+          className="absolute left-10 top-0 flex h-9 items-center gap-1 rounded-full border border-primary bg-primary/10 px-2.5 text-xs font-bold text-primary transition"
         >
-          {lang === "ar" ? "عربي" : lang === "en" ? "EN" : "الكل"}
+          {lang === "ar" ? "عربي" : "EN"}
         </button>
         <img src={logo.url} alt="ACTES" className="mx-auto mb-4 h-14 w-auto object-contain sm:h-16" />
         <h1 className="text-3xl font-bold sm:text-4xl">

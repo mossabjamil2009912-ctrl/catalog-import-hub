@@ -10,10 +10,6 @@ const rows = [
 ];
 
 describe("language tab", () => {
-  it("shows every catalog when no language is selected", () => {
-    expect(filterByLang(rows, null)).toHaveLength(4);
-  });
-
   it("shows only Arabic catalogs when Arabic is selected", () => {
     expect(filterByLang(rows, "ar").map((r) => r.id)).toEqual(["1", "3"]);
   });
@@ -22,7 +18,8 @@ describe("language tab", () => {
     expect(filterByLang(rows, "en").map((r) => r.id)).toEqual(["2", "4"]);
   });
 
-  it("ignores an unknown language value instead of hiding everything", () => {
-    expect(filterByLang(rows, "fr")).toHaveLength(4);
+  it("falls back to Arabic instead of showing both languages", () => {
+    expect(filterByLang(rows, "fr").map((r) => r.id)).toEqual(["1", "3"]);
+    expect(filterByLang(rows, "").map((r) => r.id)).toEqual(["1", "3"]);
   });
 });
