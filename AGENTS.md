@@ -36,3 +36,4 @@ use the editor.
 - Keep brand aliases and matching in src/lib/catalog-brands.ts; why: the UI and regression tests must use identical multilingual matching rules.
 - The language button is a strict two-state toggle (Arabic <-> English) with Arabic as the default; why: the user asked for only the two languages, never a combined "all" view.
 - Apply manual visibility through src/lib/catalog-manuals.ts before tab and search filters; why: one shared predicate keeps manual exclusivity consistent and testable.
+- Keep replacement PDF/cover asset pointers in src/lib/catalog-updates.ts and key replacement PDF caches by immutable asset URL; why: saved catalog lists, bundled originals and offline caches must not override newer official files.

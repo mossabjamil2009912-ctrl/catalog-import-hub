@@ -1,11 +1,18 @@
 // Browser-only helpers: catalog info memo + PDF bytes cached on the device (keyed by catalog id,
 // because signed file URLs change every time).
 import { getCatalog } from "@/lib/catalog.functions";
+import { updatedCatalogAssets } from "@/lib/catalog-updates";
 
 type Cat = Awaited<ReturnType<typeof getCatalog>>;
 const infoMemo = new Map<string, Promise<Cat>>();
 const bytesMemo = new Map<string, Promise<ArrayBuffer>>();
 const CACHE = "catalog-pdfs-v1";
+const cacheKey = (id: string) => updatedCatalogAssets[id]?.file ?? `/__catalog/${id}`;
+const currentInfo = (c: Cat): Cat => {
+  if (!c) return c;
+  const update = updatedCatalogAssets[c.id];
+  return update ? { ...c, file_url: update.file, download_url: update.file } : c;
+};
 
 export function loadCatalogInfo(id: string, fetcher: (a: { data: { id: string } }) => Promise<Cat>) {
   let p = infoMemo.get(id);
@@ -13,12 +20,12 @@ export function loadCatalogInfo(id: string, fetcher: (a: { data: { id: string } 
     p = fetcher({ data: { id } })
       .then((c) => {
         try { if (c) localStorage.setItem(`cat-info:${id}`, JSON.stringify(c)); } catch {}
-        return c;
+        return currentInfo(c);
       })
       .catch((e) => {
         infoMemo.delete(id);
         const saved = localStorage.getItem(`cat-info:${id}`);
-        if (saved) return JSON.parse(saved) as Cat;
+        if (saved) return currentInfo(JSON.parse(saved) as Cat);
         throw e;
       });
     infoMemo.set(id, p);
@@ -30,12 +37,12 @@ export function loadPdfBytes(id: string, url: string): Promise<ArrayBuffer> {
   let p = bytesMemo.get(id);
   if (!p) {
     p = (async () => {
-      const key = `/__catalog/${id}`;
+      const key = cacheKey(id);
       const cache = "caches" in window ? await caches.open(CACHE).catch(() => null) : null;
       const hit = await cache?.match(key);
       if (hit) return hit.arrayBuffer();
       // Catalogs bundled inside the app itself.
-      const local = await fetch(`/catalogs/${id}.pdf`).catch(() => null);
+      const local = await fetch(updatedCatalogAssets[id]?.file ?? `/catalogs/${id}.pdf`).catch(() => null);
       if (local?.ok && (local.headers.get("content-type") ?? "").includes("pdf")) {
         const buf = await local.arrayBuffer();
         cache?.put(key, new Response(buf.slice(0), { headers: { "content-type": "application/pdf" } })).catch(() => {});
@@ -79,7 +86,7 @@ export function pushRecent(id: string) {
 export async function isPdfSaved(id: string) {
   if (!("caches" in window)) return false;
   const cache = await caches.open(CACHE);
-  return !!(await cache.match(`/__catalog/${id}`));
+  return !!(await cache.match(cacheKey(id)));
 }
 
 let downloading = false;
