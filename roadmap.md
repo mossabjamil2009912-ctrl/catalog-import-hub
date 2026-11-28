@@ -9,3 +9,4 @@
 - [x] Restrict operation manuals to User Manual and verify all other tabs exclude them
 - [x] Make the language button switch only between Arabic and English (no "all" state)
 - [x] Update matching Deye datasheets from the official site, refresh covers and search, and report replacements
+- [x] Connect GitHub API in the new workspace
