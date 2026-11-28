@@ -25,7 +25,10 @@ export default defineConfig({
         workbox: {
           // SSR app: no index.html fallback; navigations are network-first.
           navigateFallback: null,
-          globPatterns: ["**/*.{js,css,woff2,png,svg,ico}"],
+          // App code, small grid covers and the PDF reader's fonts/wasm are saved on install,
+          // so covers and the viewer work instantly and offline from the next visit.
+          globPatterns: ["**/*.{js,css,woff2,png,svg,ico}", "catalogs/thumbs/*.webp", "pdfjs/**/*.{bcmap,pfb,ttf,wasm}"],
+          ignoreURLParametersMatching: [/^v$/],
           maximumFileSizeToCacheInBytes: 8 * 1024 * 1024,
           cleanupOutdatedCaches: true,
           // Build output lives under client/ but is served from the site root.
@@ -66,6 +69,12 @@ export default defineConfig({
                 url.origin === self.location.origin && url.pathname.startsWith("/assets/"),
               handler: "CacheFirst",
               options: { cacheName: "assets" },
+            },
+            {
+              // Updated catalog PDFs and covers served from the asset CDN path (immutable URLs).
+              urlPattern: ({ url }) => url.origin === self.location.origin && url.pathname.startsWith("/__l5e/"),
+              handler: "CacheFirst",
+              options: { cacheName: "catalog-assets", expiration: { maxEntries: 200 }, cacheableResponse: { statuses: [0, 200] } },
             },
             {
               // Locally bundled catalog PDFs and covers: cache on first open, work offline after.

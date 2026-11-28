@@ -102,6 +102,9 @@ export async function downloadAll(
   try {
     for (const id of ids) {
       try {
+        // Also keep the full cover so the viewer's first page shows offline.
+        const cover = updatedCatalogAssets[id]?.cover ?? `/catalogs/${id}.jpg`;
+        fetch(cover).catch(() => {});
         if (!(await isPdfSaved(id))) {
           const c = await loadCatalogInfo(id, fetcher);
           if (c?.file_url) await loadPdfBytes(id, c.file_url);

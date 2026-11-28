@@ -21,6 +21,8 @@ const correctedCoverIds = new Set([
   "ac6af250-c20a-4f85-9227-1d3aa452a4d7",
   "eb69fa0e-d262-4d51-999e-f95225598498",
 ]);
+// Small WebP covers for the grid (about 15KB each) so every card shows at once and offline.
+const coverThumb = (id: string) => `/catalogs/thumbs/${id}.webp?v=1`;
 const coverSource = (c: { id: string; cover_url: string | null }) =>
   updatedCatalogAssets[c.id]?.cover ?? (correctedCoverIds.has(c.id) ? `/catalogs/${c.id}.jpg?v=3` : c.cover_url);
 
@@ -130,6 +132,11 @@ function Index() {
     const t = setTimeout(() => { import("pdfjs-dist"); import("pdfjs-dist/build/pdf.worker.min.mjs?url"); }, 800);
     return () => clearTimeout(t);
   }, [data]);
+  // Warm every small cover in the background so scrolling never shows empty cards.
+  useEffect(() => {
+    const t = setTimeout(() => data.catalogs.forEach((c) => { const im = new Image(); im.src = coverThumb(c.id); }), 1200);
+    return () => clearTimeout(t);
+  }, [data.catalogs]);
   const recent = recentIds.map((id) => data.catalogs.find((c) => c.id === id)).filter((c): c is (typeof data.catalogs)[number] => !!c);
   const openCatalog = data.catalogs.find((c) => c.id === openId);
   const openCover = openCatalog ? coverSource(openCatalog) : null;
@@ -209,7 +216,7 @@ function Index() {
         </div>
       ) : (
         <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
-          {results.map((c) => (
+          {results.map((c, i) => (
             <div
               key={c.id}
               className="group relative overflow-hidden rounded-2xl border border-border bg-card transition hover:-translate-y-1 hover:border-primary hover:shadow-glow"
@@ -217,7 +224,7 @@ function Index() {
               <button type="button" onPointerEnter={() => prefetch(c.id)} onPointerDown={() => prefetch(c.id)} onClick={() => setOpenId(c.id)} className="block w-full text-right">
                 <div className="relative aspect-[3/4] bg-muted">
                   {c.cover_url ? (
-                    <img src={coverSource(c) ?? ""} onError={(e) => { if (c.cover_url && e.currentTarget.getAttribute("src") !== c.cover_url) e.currentTarget.src = c.cover_url; }} alt={c.title} loading="lazy" className="h-full w-full object-contain" />
+                    <img src={coverThumb(c.id)} onError={(e) => { const el = e.currentTarget; const full = coverSource(c) ?? c.cover_url; if (full && el.dataset["fb"] !== "1") { el.dataset["fb"] = "1"; el.src = full; } else if (c.cover_url && el.getAttribute("src") !== c.cover_url) el.src = c.cover_url; }} alt={c.title} loading={i < 12 ? "eager" : "lazy"} fetchPriority={i < 4 ? "high" : "auto"} decoding="async" className="h-full w-full object-contain" />
                   ) : (
                     <div className="flex h-full items-center justify-center">
                       <FileText className="h-12 w-12 text-muted-foreground" />
