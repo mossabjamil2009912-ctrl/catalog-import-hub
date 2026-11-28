@@ -10,3 +10,6 @@
 - [x] Make the language button switch only between Arabic and English (no "all" state)
 - [x] Update matching Deye datasheets from the official site, refresh covers and search, and report replacements
 - [x] Connect GitHub API in the new workspace
+- [x] Verify HiTHIUM replacements match existing models and refresh eligible files and covers
+- [x] Repair unreadable HiTHIUM catalog/manual text and refresh assistant indexing
+- [x] Correct English HiTHIUM titles and verify catalog viewing
