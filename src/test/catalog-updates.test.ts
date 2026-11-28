@@ -3,7 +3,7 @@ import { updatedCatalogAssets } from "../lib/catalog-updates";
 
 describe("official Deye replacements", () => {
   it("replaces exactly the five verified English catalogs, retaining the P model", () => {
-    const deye = Object.keys(updatedCatalogAssets).filter((id) => !updatedCatalogAssets[id]!.file.includes("/s6-"));
+    const deye = Object.keys(updatedCatalogAssets).filter((id) => updatedCatalogAssets[id]!.file.includes("/sun-"));
     expect(deye.sort()).toEqual([
       "78857193-e96a-4f60-998d-bc54fded3746",
       "9b16140d-355c-46be-b648-761d89affa5c",
@@ -28,5 +28,13 @@ describe("official Solis replacements", () => {
     expect(solis).toHaveLength(7);
     expect(updatedCatalogAssets["cccfc6d5-2f1e-482c-85f2-5461aecb4c5f"]?.file).toContain("lb-ar");
     expect(updatedCatalogAssets["84d82139-0ec8-4ef1-beeb-48889b0f5588"]?.file).toContain("lb-ar");
+  });
+});
+describe("official Pylontech replacements", () => {
+  it("replaces only the four verified English catalogs, leaving L260-HY and RV12200 as they are", () => {
+    const pyl = Object.keys(updatedCatalogAssets).filter((id) => /a300-hy-portfolio|fidus-|uf5000-/.test(updatedCatalogAssets[id]!.file));
+    expect(pyl.sort()).toEqual(["bab31501-4a68-4e39-8b35-cfbf9d5a8fb0", "62e07397-1ccf-4326-8177-a94653339cff", "4c03ccf8-8362-438f-9960-7acad6a786fe", "4f3dfa42-d0ee-47c5-b0d7-6f7880133ee9"].sort());
+    expect(updatedCatalogAssets["697b991a-4f4b-4473-8dd7-25ff476ba366"]).toBeUndefined();
+    expect(updatedCatalogAssets["adf98cf5-f4e2-4647-922a-f1c1b0d3770a"]).toBeUndefined();
   });
 });

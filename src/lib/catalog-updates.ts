@@ -22,6 +22,14 @@ import solisPdf5 from "@/assets/solis/s6-eh3p-80-125k-lb-ar-v2.0.pdf.asset.json"
 import solisCover5 from "@/assets/solis/s6-eh3p-80-125k-lb-ar-v2.0.jpg.asset.json";
 import solisPdf6 from "@/assets/solis/s6-eh3p-29.9-60k-manual-eur.pdf.asset.json";
 import solisCover6 from "@/assets/solis/s6-eh3p-29.9-60k-manual-eur.jpg.asset.json";
+import pylPdf0 from "@/assets/pylontech/a300-hy-portfolio-2025-08.pdf.asset.json";
+import pylCover0 from "@/assets/pylontech/a300-hy-portfolio-2025-08.jpg.asset.json";
+import pylPdf1 from "@/assets/pylontech/fidus-residential-spec-2026-06.pdf.asset.json";
+import pylCover1 from "@/assets/pylontech/fidus-residential-spec-2026-06.jpg.asset.json";
+import pylPdf2 from "@/assets/pylontech/fidus-eu-plus-spec-2026-11.pdf.asset.json";
+import pylCover2 from "@/assets/pylontech/fidus-eu-plus-spec-2026-11.jpg.asset.json";
+import pylPdf3 from "@/assets/pylontech/uf5000-residential-spec-2025-09.pdf.asset.json";
+import pylCover3 from "@/assets/pylontech/uf5000-residential-spec-2025-09.jpg.asset.json";
 
 export const updatedCatalogAssets: Record<string, { file: string; cover: string }> = {
   "78857193-e96a-4f60-998d-bc54fded3746": { file: pdf0.url, cover: cover0.url },
@@ -36,4 +44,8 @@ export const updatedCatalogAssets: Record<string, { file: string; cover: string 
   "cccfc6d5-2f1e-482c-85f2-5461aecb4c5f": { file: solisPdf4.url, cover: solisCover4.url },
   "84d82139-0ec8-4ef1-beeb-48889b0f5588": { file: solisPdf5.url, cover: solisCover5.url },
   "5af4e9f2-a7ce-48e3-9453-633d21b20525": { file: solisPdf6.url, cover: solisCover6.url },
+  "bab31501-4a68-4e39-8b35-cfbf9d5a8fb0": { file: pylPdf0.url, cover: pylCover0.url },
+  "62e07397-1ccf-4326-8177-a94653339cff": { file: pylPdf1.url, cover: pylCover1.url },
+  "4c03ccf8-8362-438f-9960-7acad6a786fe": { file: pylPdf2.url, cover: pylCover2.url },
+  "4f3dfa42-d0ee-47c5-b0d7-6f7880133ee9": { file: pylPdf3.url, cover: pylCover3.url },
 };
