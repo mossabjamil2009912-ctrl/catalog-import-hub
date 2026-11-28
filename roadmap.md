@@ -16,5 +16,5 @@
 - [x] Verify matching Suntech sheets, update eligible English files and titles
 - [x] Repair Arabic panel search text and refresh assistant indexing
 - [x] Add the official Suntech global manual exclusively to User Manual and verify viewing
-- [ ] Connect GitHub API in the new workspace
+- [x] Connect GitHub API in the new workspace
 - [ ] Li Power: build summaries for 3 catalogs once AI credits are available
