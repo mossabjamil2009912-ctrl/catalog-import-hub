@@ -235,7 +235,7 @@ function Index() {
                   </span>
                 </div>
                 <div className="p-3 pl-12">
-                  <h2 className="line-clamp-2 text-base font-bold leading-snug group-hover:text-primary">{c.title}</h2>
+                  <h2 className="line-clamp-2 text-xs font-bold leading-snug group-hover:text-primary">{c.title}</h2>
                   {c.category_id && (
                     <p className="mt-1 text-xs text-muted-foreground">
                       {data.categories.find((x) => x.id === c.category_id)?.name}

@@ -18,3 +18,4 @@
 - [x] Add the official Suntech global manual exclusively to User Manual and verify viewing
 - [x] Connect GitHub API in the new workspace
 - [ ] Li Power: build summaries for 3 catalogs once AI credits are available
+- [x] Remove PowerCube from titles and shrink card title font two steps
