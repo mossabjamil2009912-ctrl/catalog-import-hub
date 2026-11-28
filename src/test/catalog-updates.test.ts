@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { updatedCatalogAssets } from "../lib/catalog-updates";
+import { filterManualVisibility } from "../lib/catalog-manuals";
 
 describe("official Deye replacements", () => {
   it("replaces exactly the five verified English catalogs, retaining the P model", () => {
@@ -43,5 +44,19 @@ describe("verified HiTHIUM replacement", () => {
     expect(updatedCatalogAssets["d1528d70-22b1-48a9-a908-c6bf3636be6f"]?.file).toContain("heroee16-official-2026.pdf");
     expect(updatedCatalogAssets["e83b044d-435d-4a3e-902a-5384d9dd16c6"]).toBeUndefined();
     expect(updatedCatalogAssets["9d7561de-6eb3-48b2-9840-a1f2784f9289"]).toBeUndefined();
+  });
+});
+describe("verified Suntech updates", () => {
+  it("updates the English D66 sheet to 715-735W without replacing Arabic sheets or C72", () => {
+    expect(updatedCatalogAssets["ac6af250-c20a-4f85-9227-1d3aa452a4d7"]?.file).toContain("d66-715-735w.pdf");
+    for (const id of ["d08b733e-22a8-4fa6-8315-b60ec81b7cf0", "eb69fa0e-d262-4d51-999e-f95225598498", "a6f2a2f1-0870-4c01-b52a-3db11d22251b"]) {
+      expect(updatedCatalogAssets[id]).toBeUndefined();
+    }
+  });
+  it("keeps the new global installation manual exclusively in User Manual", () => {
+    const manual = { id: "20185a76-07b9-4cb9-aef0-4cd1bc8c0f04", title: "Suntech Global Installation Manual — V2026_EN A0", keywords: "Suntech, installation manual, دليل تركيب" };
+    expect(updatedCatalogAssets[manual.id]?.file).toContain("global-installation-manual-2026.pdf");
+    expect(filterManualVisibility([manual], true)).toEqual([manual]);
+    expect(filterManualVisibility([manual], false)).toEqual([]);
   });
 });

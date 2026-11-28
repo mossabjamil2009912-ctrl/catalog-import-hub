@@ -32,6 +32,10 @@ import pylPdf3 from "@/assets/pylontech/uf5000-residential-spec-2025-09.pdf.asse
 import pylCover3 from "@/assets/pylontech/uf5000-residential-spec-2025-09.jpg.asset.json";
 import hithiumPdf from "@/assets/hithium/heroee16-official-2026.pdf.asset.json";
 import hithiumCover from "@/assets/hithium/heroee16-official-2026.jpg.asset.json";
+import suntechPdf from "@/assets/suntech/d66-715-735w.pdf.asset.json";
+import suntechCover from "@/assets/suntech/d66-715-735w.jpg.asset.json";
+import suntechManualPdf from "@/assets/suntech/global-installation-manual-2026.pdf.asset.json";
+import suntechManualCover from "@/assets/suntech/global-installation-manual-2026.jpg.asset.json";
 
 export const updatedCatalogAssets: Record<string, { file: string; cover: string }> = {
   "78857193-e96a-4f60-998d-bc54fded3746": { file: pdf0.url, cover: cover0.url },
@@ -51,4 +55,6 @@ export const updatedCatalogAssets: Record<string, { file: string; cover: string 
   "4c03ccf8-8362-438f-9960-7acad6a786fe": { file: pylPdf2.url, cover: pylCover2.url },
   "4f3dfa42-d0ee-47c5-b0d7-6f7880133ee9": { file: pylPdf3.url, cover: pylCover3.url },
   "d1528d70-22b1-48a9-a908-c6bf3636be6f": { file: hithiumPdf.url, cover: hithiumCover.url },
+  "ac6af250-c20a-4f85-9227-1d3aa452a4d7": { file: suntechPdf.url, cover: suntechCover.url },
+  "20185a76-07b9-4cb9-aef0-4cd1bc8c0f04": { file: suntechManualPdf.url, cover: suntechManualCover.url },
 };

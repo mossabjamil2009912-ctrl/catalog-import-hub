@@ -13,3 +13,6 @@
 - [x] Verify HiTHIUM replacements match existing models and refresh eligible files and covers
 - [x] Repair unreadable HiTHIUM catalog/manual text and refresh assistant indexing
 - [x] Correct English HiTHIUM titles and verify catalog viewing
+- [x] Verify matching Suntech sheets, update eligible English files and titles
+- [x] Repair Arabic panel search text and refresh assistant indexing
+- [x] Add the official Suntech global manual exclusively to User Manual and verify viewing
